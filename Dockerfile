@@ -21,7 +21,7 @@ RUN mkdir -p bootstrap/cache \
         storage/logs \
     && chmod -R 775 bootstrap/cache storage
 
-RUN composer install --no-dev --optimize-autoloader --no-interaction
+RUN composer install --no-dev --optimize-autoloader --no-interaction --no-scripts
 
 # Serve from /public
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
