@@ -1,14 +1,3 @@
-# ---------- Stage 1: build front-end assets (Laravel Mix) ----------
-FROM node:18-alpine AS assets
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci || npm install
-COPY . .
-# Older webpack versions need this flag on Node 17+
-ENV NODE_OPTIONS=--openssl-legacy-provider
-RUN npm run prod
-
-# ---------- Stage 2: PHP + Apache ----------
 FROM php:8.1-apache
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -22,8 +11,6 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www/html
 COPY . .
-# Overwrite public/ with the compiled assets from stage 1
-COPY --from=assets /app/public ./public
 
 RUN composer install --no-dev --optimize-autoloader --no-interaction
 
